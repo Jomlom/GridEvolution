@@ -10,8 +10,15 @@ from Water.Water import Water
 from Window import Window
 import pygame
 
-window = Window(
-    ReflectiveCalmWater(500, 500, 100, 100, "Images/ClearSky.png")
-)
+from record import capture, savevideo
+from Water.ReflectiveRainWater import ReflectiveRainWater
 
-window.start(15)
+grid = ReflectiveRainWater(800, 800, 100, 100, "Images/StormSky.png")
+images = capture(grid, frames=75, prerun=50)
+savevideo(images, "storm.mp4", fps=15)
+
+
+grid = DoomFire(800, 800, 80, 80)
+images = capture(grid, frames=75, prerun=50)
+
+savevideo(images, "fire.mp4", fps=15)
